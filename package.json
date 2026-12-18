@@ -1,0 +1,19 @@
+{
+  "name": "calcrib",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Text editor style calculator (runs locally in the browser)",
+  "scripts": {
+    "build:js": "esbuild src/main.ts --bundle --format=iife --target=es2020 --outfile=dist/app.js",
+    "build:static": "node scripts/copy-static.mjs",
+    "build": "npm run build:js && npm run build:static",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest --run --passWithNoTests"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "fast-check": "^5.0.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

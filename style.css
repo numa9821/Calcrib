@@ -1,0 +1,98 @@
+html {
+  height: 100%;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  border-left: 1px solid #444;
+  border-right: 1px solid #444;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-bottom: 1px solid #444;
+}
+
+.mode-display {
+  font-weight: bold;
+}
+
+.message {
+  padding: 6px 8px;
+  color: #fcc;
+  background: #400;
+  border-bottom: 1px solid #800;
+}
+
+.message[hidden] {
+  display: none;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.editor {
+  flex: 1;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: #fff;
+  font-family: monospace;
+  font-size: 18px;
+  white-space: pre;
+  overflow: auto;
+}
+
+html {
+  background: #000;
+  color-scheme: dark;
+}
+
+.editor-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.editor-wrap > .editor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.highlight {
+  pointer-events: none;
+  overflow: hidden;
+  color: #fff;
+  line-height: normal;
+}
+.editor {
+  line-height: normal;
+}
+.line-expression, .line-continuation { color: #8ecbff; }
+.line-result { color: #ffd866; font-weight: bold; }
+.line-error { color: #ff7b7b; }
+.line-comment { color: #7fc27f; font-style: italic; }
+.line-text { color: #fff; }

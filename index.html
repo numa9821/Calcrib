@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calcrib</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="toolbar" class="toolbar">
+    <button type="button" id="open-button">開く</button>
+    <button type="button" id="save-button">保存</button>
+    <label class="mode-toggle">
+      <input type="checkbox" id="mode-toggle" checked>
+      計算モード
+    </label>
+    <span id="mode-display" class="mode-display" aria-live="polite">計算モード</span>
+    <input type="file" id="file-input" accept=".txt,text/plain" hidden>
+  </header>
+  <div id="message" class="message" role="alert" aria-live="assertive" hidden></div>
+  <main>
+    <div class="editor-wrap">
+    <pre id="highlight" class="editor highlight" aria-hidden="true"></pre>
+    <textarea id="editor" class="editor" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="エディタ"></textarea>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
