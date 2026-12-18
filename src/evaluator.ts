@@ -34,6 +34,8 @@ const FULL_WIDTH_MAP: Readonly<Record<string, string>> = {
 
 /**
  * 全角の演算子・括弧・数字を半角に正規化し、`\` を `¥` に置き換える。
+ * @param input 正規化前の文字列
+ * @returns 正規化後の文字列
  */
 export function normalize(input: string): string {
   let out = '';
@@ -54,6 +56,11 @@ export function normalize(input: string): string {
   return out;
 }
 
+/**
+ * 1 文字が半角数字 (0-9) かどうかを判定する。
+ * @param ch 判定する 1 文字。範囲外アクセスで得た undefined も許容する
+ * @returns 半角数字なら true、それ以外は false
+ */
 function isDigit(ch: string | undefined): boolean {
   return ch !== undefined && ch >= '0' && ch <= '9';
 }
@@ -63,6 +70,8 @@ const OPERATORS = '+-*/¥%^';
 /**
  * 式をトークン列に分割する。半角スペースとタブは読み飛ばす。
  * 許可されない文字や不正な数値表記は `syntax` エラーとする。例外は投げない。
+ * @param expression 分割対象の式
+ * @returns 成功時は ok: true とトークン列、失敗時は ok: false と error: 'syntax'
  */
 export function tokenize(expression: string): TokenizeResult {
   const text = normalize(expression);
@@ -115,6 +124,13 @@ export function tokenize(expression: string): TokenizeResult {
 
 class SyntaxFail extends Error {}
 
+/**
+ * 2 項演算を 1 回適用する。
+ * @param op 演算子
+ * @param a 左オペランド
+ * @param b 右オペランド
+ * @returns 成功時は ok: true と演算結果。0 除算なら divByZero、結果が有限でなければ overflow
+ */
 function applyOp(op: Operator, a: number, b: number): EvalResult {
   if ((op === '/' || op === '¥' || op === '%') && b === 0) {
     return { ok: false, error: 'divByZero' };
@@ -150,6 +166,8 @@ function applyOp(op: Operator, a: number, b: number): EvalResult {
 /**
  * 式を左から右へ(優先順位なしで)評価する。例外は投げず、常に EvalResult を返す。
  * 構文エラーは意味エラー(0 除算・オーバーフロー)より優先する。
+ * @param expression 評価する式
+ * @returns 成功時は ok: true と計算結果、失敗時は ok: false とエラー種別
  */
 export function evaluate(expression: string): EvalResult {
   const tokenized = tokenize(expression);
@@ -158,10 +176,19 @@ export function evaluate(expression: string): EvalResult {
   let pos = 0;
   let semanticError: EvalErrorKind | null = null;
 
+  /**
+   * 意味エラーを記録する。最初に発生したものだけを保持する。
+   * @param kind 記録するエラー種別
+   * @returns なし
+   */
   const fail = (kind: EvalErrorKind): void => {
     if (semanticError === null) semanticError = kind;
   };
 
+  /**
+   * 式全体 (単項の並びと演算子) を左から右へ評価する。
+   * @returns 評価結果。意味エラー発生後は NaN
+   */
   const parseExpr = (): number => {
     let acc = parseUnary();
     for (;;) {
@@ -183,6 +210,10 @@ export function evaluate(expression: string): EvalResult {
     }
   };
 
+  /**
+   * 単項マイナスを処理し、続く要素を評価する。
+   * @returns 評価結果
+   */
   const parseUnary = (): number => {
     const t = tokens[pos];
     if (t !== undefined && t.type === 'op' && t.op === '-') {
@@ -192,6 +223,10 @@ export function evaluate(expression: string): EvalResult {
     return parsePrimary();
   };
 
+  /**
+   * 数値または括弧式を評価する。
+   * @returns 評価結果。構文が不正な場合は SyntaxFail を投げる
+   */
   const parsePrimary = (): number => {
     const t = tokens[pos];
     if (t === undefined) throw new SyntaxFail();

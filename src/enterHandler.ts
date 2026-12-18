@@ -26,6 +26,8 @@ export interface EnterOutcome {
 /**
  * Enter 押下時の処理。Calculation Mode でカーソル行が Expression Line のとき、
  * 直後に結果行(または Error Message 行)を挿入・置換し、カーソルをその次の行頭へ移す。
+ * @param state エディタの現在状態(テキスト全体、カーソル位置、モード)
+ * @returns 処理結果。handled が false の場合は UI 側で通常の改行を行う。true の場合は更新後のテキストとカーソル位置を含む
  */
 export function handleEnter(state: EditorState): EnterOutcome {
   const { text, mode } = state;
@@ -68,6 +70,11 @@ export function handleEnter(state: EditorState): EnterOutcome {
   return { handled: true, text: lines.join('\n'), cursor: newCursor };
 }
 
+/**
+ * evaluate の結果を行に挿入する文字列へ変換する。
+ * @param r evaluate の戻り値
+ * @returns 成功時は整形した数値、失敗時はエラーメッセージ
+ */
 function format(r: ReturnType<typeof evaluate>): string {
   return r.ok ? formatNumber(r.value) : formatError(r.error);
 }

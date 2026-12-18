@@ -9,11 +9,18 @@ const modeDisplay = document.getElementById('mode-display');
 /** モード状態。起動時は常に Calculation Mode。 */
 let mode: Mode = 'calculation';
 
+/**
+ * 現在のモードを返す。
+ * @returns 現在のモード
+ */
 function currentMode(): Mode {
   return mode;
 }
 
-/** モード表示を更新する。textarea のテキストには触れない。 */
+/**
+ * モード表示を更新する。textarea のテキストには触れない。
+ * @returns なし
+ */
 function renderMode(): void {
   if (modeToggle) modeToggle.checked = mode === 'calculation';
   if (modeDisplay) modeDisplay.textContent = mode === 'calculation' ? '計算モード' : 'テキストモード';
@@ -29,7 +36,10 @@ if (modeToggle) {
 
 const highlightEl = document.getElementById('highlight');
 
-/** 行の種別ごとに色付けした表示を背面の pre に描画する。 */
+/**
+ * 行の種別ごとに色付けした表示を背面の pre に描画する。
+ * @returns なし
+ */
 function renderHighlight(): void {
   if (!editor || !highlightEl) return;
   const lines = editor.value.split('\n');
@@ -45,6 +55,10 @@ function renderHighlight(): void {
   syncHighlightScroll();
 }
 
+/**
+ * ハイライト表示のスクロール位置を textarea に合わせる。
+ * @returns なし
+ */
 function syncHighlightScroll(): void {
   if (!editor || !highlightEl) return;
   highlightEl.scrollTop = editor.scrollTop;
@@ -57,6 +71,9 @@ let programmaticChangeHook: (() => void) | null = null;
 /**
  * 旧テキストと新テキストの差分(共通の接頭辞・接尾辞を除いた部分)だけを
  * textarea に反映する。元に戻す履歴を保つため execCommand('insertText') を優先する。
+ * @param el 対象の textarea
+ * @param next 反映後のテキスト
+ * @returns なし
  */
 function applyDiff(el: HTMLTextAreaElement, next: string): void {
   const prev = el.value;
@@ -110,19 +127,31 @@ const saveButton = document.getElementById('save-button');
 const openButton = document.getElementById('open-button');
 const fileInput = document.getElementById('file-input') as HTMLInputElement | null;
 
+/**
+ * メッセージ領域にテキストを表示する。
+ * @param text 表示するメッセージ
+ * @returns なし
+ */
 function showMessage(text: string): void {
   if (!messageEl) return;
   messageEl.textContent = text;
   messageEl.hidden = false;
 }
 
+/**
+ * メッセージ領域を空にして非表示にする。
+ * @returns なし
+ */
 function clearMessage(): void {
   if (!messageEl) return;
   messageEl.textContent = '';
   messageEl.hidden = true;
 }
 
-/** Editor のテキストを UTF-8 のテキストファイルとしてダウンロードする。 */
+/**
+ * Editor のテキストを UTF-8 のテキストファイルとしてダウンロードする。
+ * @returns なし
+ */
 function saveFile(): void {
   if (!editor) return;
   try {
@@ -140,7 +169,11 @@ function saveFile(): void {
   }
 }
 
-/** 選択されたファイルを読み込む。失敗時は Editor を変更せずメッセージを表示する。 */
+/**
+ * 選択されたファイルを読み込む。失敗時は Editor を変更せずメッセージを表示する。
+ * @param file 読み込むファイル
+ * @returns なし
+ */
 function openFile(file: File): void {
   const reader = new FileReader();
   reader.onload = () => {
@@ -167,7 +200,10 @@ const STORAGE_KEY = 'calculator-editor:text';
 const STORAGE_UNAVAILABLE_MESSAGE =
   'ブラウザの保存領域を利用できません。自動保存は行われませんが、編集は続けられます。';
 
-/** Editor のテキストを localStorage に保存する。失敗時はメッセージを表示し編集を継続する。 */
+/**
+ * Editor のテキストを localStorage に保存する。失敗時はメッセージを表示し編集を継続する。
+ * @returns なし
+ */
 function persistText(): void {
   if (!editor) return;
   try {
@@ -177,7 +213,10 @@ function persistText(): void {
   }
 }
 
-/** 起動時に保存済みテキストを復元する。 */
+/**
+ * 起動時に保存済みテキストを復元する。
+ * @returns なし
+ */
 function restoreText(): void {
   if (!editor) return;
   try {
