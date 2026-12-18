@@ -1,0 +1,282 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 開発環境を用意する": [
+      {
+        "executionId": "0927c982-ae0c-4c43-9cac-5372d8536806",
+        "chatSessionId": "sess_b19598d1-960d-46c9-b4f7-f90318dc829b",
+        "timestamp": 1797573530468
+      },
+      {
+        "executionId": "0927c982-ae0c-4c43-9cac-5372d8536806",
+        "chatSessionId": "sess_b19598d1-960d-46c9-b4f7-f90318dc829b",
+        "timestamp": 1797573609877
+      }
+    ],
+    "1.2 `dist/` を生成するビルドスクリプトを作る": [
+      {
+        "executionId": "0927c982-ae0c-4c43-9cac-5372d8536806",
+        "chatSessionId": "sess_b19598d1-960d-46c9-b4f7-f90318dc829b",
+        "timestamp": 1797573615499
+      },
+      {
+        "executionId": "0927c982-ae0c-4c43-9cac-5372d8536806",
+        "chatSessionId": "sess_b19598d1-960d-46c9-b4f7-f90318dc829b",
+        "timestamp": 1797573649659
+      }
+    ],
+    "1. プロジェクトの初期化とビルド構成": [
+      {
+        "executionId": "0927c982-ae0c-4c43-9cac-5372d8536806",
+        "chatSessionId": "sess_b19598d1-960d-46c9-b4f7-f90318dc829b",
+        "timestamp": 1797573649857
+      }
+    ],
+    "2.1 エラー型と入力の正規化・トークン化を実装する": [
+      {
+        "executionId": "4999c5cf-5ca5-46a6-aa08-dccd1a9019a4",
+        "chatSessionId": "sess_6427ebdf-a5cf-4bbe-a230-7aee96f1f660",
+        "timestamp": 1797573687297
+      },
+      {
+        "executionId": "4999c5cf-5ca5-46a6-aa08-dccd1a9019a4",
+        "chatSessionId": "sess_6427ebdf-a5cf-4bbe-a230-7aee96f1f660",
+        "timestamp": 1797573728591
+      }
+    ],
+    "2.2 パーサと評価を実装する": [
+      {
+        "executionId": "4999c5cf-5ca5-46a6-aa08-dccd1a9019a4",
+        "chatSessionId": "sess_6427ebdf-a5cf-4bbe-a230-7aee96f1f660",
+        "timestamp": 1797573729253
+      },
+      {
+        "executionId": "4999c5cf-5ca5-46a6-aa08-dccd1a9019a4",
+        "chatSessionId": "sess_6427ebdf-a5cf-4bbe-a230-7aee96f1f660",
+        "timestamp": 1797573797449
+      }
+    ],
+    "2. Evaluator の実装": [
+      {
+        "executionId": "4999c5cf-5ca5-46a6-aa08-dccd1a9019a4",
+        "chatSessionId": "sess_6427ebdf-a5cf-4bbe-a230-7aee96f1f660",
+        "timestamp": 1797573797628
+      }
+    ],
+    "3.1 `formatNumber` と `formatError` を実装する": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573842137
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573850358
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573920281
+      }
+    ],
+    "4. チェックポイント: Evaluator と ResultFormatter": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573842264
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573976393
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574002618
+      }
+    ],
+    "5.1 行の種別判定と Previous Result 探索を実装する": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573842471
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573927795
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573969935
+      }
+    ],
+    "6.1 `handleEnter` を実装する": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573842619
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573976712
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574002801
+      }
+    ],
+    "7. チェックポイント: 評価ロジック全体": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573842773
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574052845
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574080976
+      }
+    ],
+    "8.1 `index.html` と `style.css` を作成する": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573842890
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573850709
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573920056
+      }
+    ],
+    "8.2 `main.ts` で Enter キーと `handleEnter` を結線する": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573843015
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574010645
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574045150
+      }
+    ],
+    "8.3 モード切替を実装する": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573843124
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574052483
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574080649
+      }
+    ],
+    "8.4 ファイルの保存と読み込みを実装する": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573843253
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574081168
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574120892
+      }
+    ],
+    "8.5 localStorage への自動保存と起動時の復元を実装する": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573843373
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574121130
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574144026
+      }
+    ],
+    "9. 最終チェックポイント": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573843519
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574148350
+      },
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574174000
+      }
+    ],
+    "3. ResultFormatter の実装": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573920414
+      }
+    ],
+    "5. LineClassifier の実装": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797573970110
+      }
+    ],
+    "6. EnterHandler の実装": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574002928
+      }
+    ],
+    "8. UI の実装と結線": [
+      {
+        "executionId": "94d5109f-7fd3-466b-9cbf-9c98ed20f83c",
+        "chatSessionId": "sess_acc701ca-7228-421e-95d1-cc6aba3f9974",
+        "timestamp": 1797574144197
+      }
+    ]
+  }
+}
