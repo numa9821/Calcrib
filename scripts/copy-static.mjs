@@ -8,7 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 mkdirSync(dist, { recursive: true });
 
-for (const name of ["index.html", "style.css"]) {
+for (const name of ["index.html", "style.css", "favicon.svg", "favicon.ico"]) {
   const src = join(root, name);
   if (existsSync(src)) {
     copyFileSync(src, join(dist, name));
